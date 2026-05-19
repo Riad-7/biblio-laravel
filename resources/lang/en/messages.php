@@ -37,7 +37,8 @@ return [
     'search' => [
         'page_title'      => 'Search Page',
         'headline'         => 'Search for a Book',
-        'filter_heading'   => 'Filter Books',
+        'filter_heading'   => 'Filter books',
+        'search_label'     => 'Search',
         'categories'       => 'Categories',
         'all'              => 'All',
         'type'             => 'Type',

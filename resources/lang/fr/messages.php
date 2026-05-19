@@ -38,6 +38,7 @@ return [
         'page_title'      => 'Page de Recherche',
         'headline'         => 'Rechercher un Livre',
         'filter_heading'   => 'Filtrer les livres',
+        'search_label'     => 'Rechercher',
         'categories'       => 'Catégories',
         'all'              => 'Tout',
         'type'             => 'Type',
