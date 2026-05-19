@@ -120,12 +120,12 @@
                                 <div class="flex items-center">
                                     {{ Auth::user()->name }}
 
-                                    @if (auth()->user()->role == 'admin')
+                                    @can('manage-books')
                                         <span
                                             class="ms-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-500 rounded-full">
-                                            {{-- admin --}}
+                                            Admin
                                         </span>
-                                    @endif
+                                    @endcan
                                 </div>
 
                                 <div class="ms-1">
@@ -242,10 +242,10 @@
                         <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
                         <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
                     </div>
-                    @if (auth()->user()->role == 'admin')
+                    @can('manage-books')
                         <span
                             class="px-2 py-0.5 text-[10px] font-bold uppercase text-white bg-red-500 rounded-full">Admin</span>
-                    @endif
+                    @endcan
                 </div>
 
                 <div class="mt-3 space-y-1">

@@ -10,7 +10,7 @@ class IsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || !auth()->user()->isAdmin()) {
+        if (!auth()->check() || \Illuminate\Support\Facades\Gate::denies('manage-books')) {
             abort(403, 'Accès refusé. Réservé aux administrateurs.');
         }
         

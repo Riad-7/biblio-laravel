@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\Gate::define('manage-books', function (\App\Models\User $user) {
+            return $user->isAdmin();
+        });
     }
 }

@@ -86,6 +86,7 @@ class BookController extends Controller
 
     public function create()
     {
+        \Illuminate\Support\Facades\Gate::authorize('manage-books');
         return view('book.create');
     }
 
@@ -214,6 +215,7 @@ class BookController extends Controller
 
     public function destroy(string $id)
     {
+        \Illuminate\Support\Facades\Gate::authorize('manage-books');
         try {
             // 1. Rechercher le livre à supprimer à partir de son identifiant
             $book = Book::findOrFail($id);
@@ -339,9 +341,13 @@ class BookController extends Controller
 
             // Recherche
             if ($request->filled('search')) {
-                $query->where('designation', 'like', '%' . $request->search . '%')
-                    ->orWhere('description', 'like', '%' . $request->search . '%')
-                    ->orWhere('auteur', 'like', '%' . $request->search . '%');
+                $search = $request->search;
+
+                $query->where(function ($query) use ($search) {
+                    $query->where('designation', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%')
+                        ->orWhere('auteur', 'like', '%' . $search . '%');
+                });
             }
 
             // Filtre par categorie (pas category)
@@ -356,8 +362,8 @@ class BookController extends Controller
 
             // Filtre par tags
             if ($request->filled('tags')) {
-                foreach ($request->tags as $tag) {
-                    $query->where('tags', 'like', '%' . $tag . '%');
+                foreach ((array) $request->tags as $tag) {
+                    $query->where('tags', 'like', '%' . trim($tag) . '%');
                 }
             }
 
