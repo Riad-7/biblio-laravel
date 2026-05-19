@@ -17,6 +17,7 @@ class BookResource extends JsonResource
             'langue' => $this->langue,
             'editeur' => $this->editeur,
             'categorie' => $this->categorie,
+            'tags' => $this->tags,
             'prix' => $this->prix,
             'auteur' => $this->auteur,
             'annee' => $this->annee,

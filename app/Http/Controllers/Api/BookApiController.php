@@ -28,6 +28,7 @@ class BookApiController extends Controller
             'langue' => 'nullable',
             'editeur' => 'nullable',
             'categorie' => 'nullable',
+            'tags' => 'nullable|string',
         ]);
 
         // default cover
@@ -60,6 +61,7 @@ class BookApiController extends Controller
             'langue' => 'nullable',
             'editeur' => 'nullable',
             'categorie' => 'nullable',
+            'tags' => 'nullable|string',
         ]);
 
         $book->update($data);
