@@ -85,6 +85,17 @@
                         </div>
 
                         <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700">{{ __('messages.book.label_tags') }}</label>
+                            <input type="text" name="tags" value="{{ old('tags') }}"
+                                placeholder="{{ __('messages.book.tags_placeholder') }}"
+                                class="mt-1 block w-full rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5 border @error('tags') border-red-500 @else border-gray-300 @enderror">
+                            @error('tags')
+                                <p class="text-red-600 text-xs mt-1 font-medium">{{ $message }}</p>
+                            @enderror
+                            <p class="text-xs text-gray-500 mt-2">{{ __('messages.book.tags_help') }}</p>
+                        </div>
+
+                        <div class="col-span-2">
                             <label class="block text-sm font-medium text-gray-700">{{ __('messages.book.label_description') }}</label>
                             <textarea name="description" rows="4"
                                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5 border @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>

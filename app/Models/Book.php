@@ -19,6 +19,7 @@ class Book extends Model
         'type',
         'langue',
         'editeur',
-        'categorie'
+        'categorie',
+        'tags'
     ];
 }

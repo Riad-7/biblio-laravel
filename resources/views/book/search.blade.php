@@ -58,14 +58,16 @@
 
                         <div>
                             <h5 class="font-semibold text-gray-800 mb-3">{{ __('messages.search.tags') }}</h5>
-                            <div class="space-y-2">
+                            <div class="flex flex-wrap gap-2">
                                 @foreach ($allTags as $tag)
-                                    <label class="flex items-center text-gray-600">
+                                    <label class="cursor-pointer">
                                         <input type="checkbox" name="tags[]" value="{{ $tag }}"
                                             {{ in_array($tag, request('tags', [])) ? 'checked' : '' }}
                                             onchange="document.getElementById('filterForm').submit()"
-                                            class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                                        <span class="ml-2">{{ $tag }}</span>
+                                            class="peer sr-only">
+                                        <span class="inline-flex items-center rounded-full border border-gray-300 px-3 py-1 text-xs font-medium text-gray-600 transition peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-blue-400">
+                                            {{ $tag }}
+                                        </span>
                                     </label>
                                 @endforeach
                             </div>
@@ -127,11 +129,19 @@
                                             class="text-lg font-semibold text-gray-900 hover:text-blue-600">
                                             {{ $book->designation }}
                                         </a>
-                                        <ul class="flex flex-wrap gap-x-4 text-sm text-gray-500 mt-1">
-                                            <li>{{ $book->category }}</li>
-                                            <li>{{ $book->tags }}</li>
+                                        <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-500 mt-1">
+                                            <li>{{ $book->categorie }}</li>
                                             <li>{{ __('messages.search.by_author', ['author' => $book->auteur]) }}</li>
                                         </ul>
+                                        @if ($book->tags)
+                                            <div class="flex flex-wrap gap-2 mt-3">
+                                                @foreach (array_filter(array_map('trim', explode(',', $book->tags))) as $tag)
+                                                    <span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
+                                                        {{ $tag }}
+                                                    </span>
+                                                @endforeach
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="text-right">
